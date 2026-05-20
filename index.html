@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coleccion de QR</title>
+
+  <style>
+    :root {
+      --bg-color: #0f0f0f;
+      --accent-color: #00f9ff;
+      --text-color: #ffffff;
+      --led-glow: 0 0 15px var(--accent-color);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-color);
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--accent-color);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background-color: #1c1c1c;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 0 5px #000;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: var(--led-glow);
+    }
+
+    .gallery-item img {
+      max-width: 100%;
+      height: 200px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .caption {
+      padding: 10px;
+      text-align: center;
+    }
+
+    .caption h3 {
+      margin-bottom: 5px;
+      color: var(--accent-color);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.9);
+    }
+
+    .modal-content {
+      display: block;
+      max-width: 90vw;
+      max-height: 90vh;
+      height: 90%;
+      width: auto;
+      margin: auto;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: var(--led-glow);
+      border-radius: 10px;
+      animation: zoomIn 0.5s ease-out;
+    }
+
+    @keyframes zoomIn {
+      0% {
+        transform: translate(-50%, -50%) scale(0.6);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+    }
+
+    @media screen and (max-width: 768px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Colección de QR</h1>
+
+  <div class="gallery">
+
+    <!-- QR 1 -->
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="https://i.imgur.com/zF2dtsM.jpeg" alt="PagaFacil">
+      <div class="caption">
+        <h3>Netflix</h3>
+        <p>Cobros Stream</p>
+      </div>
+    </div>
+
+    <!-- QR 2 -->
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="https://i.imgur.com/6g6D8ex.jpeg" alt="Ejemplo 2">
+      <div class="caption">
+        <h3>QR Ejemplo 2</h3>
+        <p>Descripción 2</p>
+      </div>
+    </div>
+
+    <!-- QR 3 -->
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="https://i.imgur.com/6g6D8ex.jpeg" alt="Ejemplo 3">
+      <div class="caption">
+        <h3>QR Ejemplo 3</h3>
+        <p>Descripción 3</p>
+      </div>
+    </div>
+
+    <!-- QR 4 -->
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="https://i.imgur.com/6g6D8ex.jpeg" alt="Ejemplo 4">
+      <div class="caption">
+        <h3>QR Ejemplo 4</h3>
+        <p>Descripción 4</p>
+      </div>
+    </div>
+
+    <!-- QR 5 -->
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="https://i.imgur.com/6g6D8ex.jpeg" alt="Ejemplo 5">
+      <div class="caption">
+        <h3>QR Ejemplo 5</h3>
+        <p>Descripción 5</p>
+      </div>
+    </div>
+
+    <!-- QR 6 -->
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="https://i.imgur.com/6g6D8ex.jpeg" alt="Ejemplo 6">
+      <div class="caption">
+        <h3>QR Ejemplo 6</h3>
+        <p>Descripción 6</p>
+      </div>
+    </div>
+
+    <!-- QR 7 -->
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="https://i.imgur.com/6g6D8ex.jpeg" alt="Ejemplo 7">
+      <div class="caption">
+        <h3>QR Ejemplo 7</h3>
+        <p>Descripción 7</p>
+      </div>
+    </div>
+
+    <!-- QR 8 -->
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="https://i.imgur.com/6g6D8ex.jpeg" alt="Ejemplo 8">
+      <div class="caption">
+        <h3>QR Ejemplo 8</h3>
+        <p>Descripción 8</p>
+      </div>
+    </div>
+
+    <!-- QR 9 -->
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="https://i.imgur.com/6g6D8ex.jpeg" alt="Ejemplo 9">
+      <div class="caption">
+        <h3>QR Ejemplo 9</h3>
+        <p>Descripción 9</p>
+      </div>
+    </div>
+
+    <!-- QR 10 -->
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="https://i.imgur.com/6g6D8ex.jpeg" alt="Ejemplo 10">
+      <div class="caption">
+        <h3>QR Ejemplo 10</h3>
+        <p>Descripción 10</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL -->
+  <div id="imgModal" class="modal" onclick="closeModal()">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImg">
+  </div>
+
+  <script>
+    function openModal(el) {
+      const imgSrc = el.querySelector('img').src;
+      const modal = document.getElementById("imgModal");
+      const modalImg = document.getElementById("modalImg");
+
+      modal.style.display = "block";
+      modalImg.src = imgSrc;
+    }
+
+    function closeModal() {
+      document.getElementById("imgModal").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
